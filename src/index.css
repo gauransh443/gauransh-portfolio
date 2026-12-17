@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-pure: #050505;
+  --text-pure: #ffffff;
+  --accent-lime: #b6ff00;
+  --text-soft: #a1a1aa;
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  color: #ffffff;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b6ff00;
+}
+
+/* Subtle horizontal marquee / rule utility */
+.hairline-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Neon lime cursor spotlight overlay */
+.lime-spotlight {
+  background: radial-gradient(
+    520px circle at var(--cursor-x) var(--cursor-y),
+    rgba(182, 255, 0, 0.085) 0%,
+    rgba(182, 255, 0, 0.025) 36%,
+    transparent 70%
+  );
+}
+
+/* Subtle film grain */
+.noise-layer {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
